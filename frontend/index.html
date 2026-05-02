@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dioubi Cannon 💣</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- ── Top Bar ──────────────────────────────────── -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <h1 class="logo">💣 <span>DIOUBI CANNON</span></h1>
+            <span class="version">v2.0</span>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="btn btn-outline btn-sm" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+            <span id="theme-toggle-icon">🌙</span>
+        </button>
+
+        <div class="topbar-stats" id="topbar-stats">
+            <div class="stat-pill" id="stat-new"><span class="stat-num">0</span> New</div>
+            <div class="stat-pill approved" id="stat-approved"><span class="stat-num">0</span> Approved</div>
+            <div class="stat-pill generated" id="stat-generated"><span class="stat-num">0</span> Ready</div>
+            <div class="stat-pill sent" id="stat-sent"><span class="stat-num">0</span> Sent Today</div>
+        </div>
+    </header>
+
+    <!-- ── Tabs ─────────────────────────────────────── -->
+    <nav class="tab-bar">
+        <button class="tab active" data-tab="harvest">🌾 Harvest</button>
+        <button class="tab" data-tab="triage">🎯 Triage</button>
+        <button class="tab" data-tab="cannon">💣 Cannon</button>
+        <button class="tab" data-tab="review">📋 Review</button>
+        <button class="tab" data-tab="analytics">📊 Analytics</button>
+    </nav>
+
+    <!-- ── PANEL 1: HARVEST ────────────────────────── -->
+    <section class="panel active" id="panel-harvest">
+        <div class="panel-header">
+            <h2>🌾 Harvest Jobs</h2>
+            <p class="subtitle">Scrape job boards or add jobs manually</p>
+        </div>
+
+        <div class="harvest-grid">
+            <!-- Auto Scrape -->
+            <div class="card glass">
+                <h3>⚡ Auto-Scrape</h3>
+                <p>Scrape ausbildung.de for new Fachinformatiker & Kaufmann listings</p>
+                <button class="btn btn-primary btn-lg" id="btn-harvest" onclick="harvest()">
+                    <span class="btn-icon">🔍</span> Start Harvest
+                </button>
+                <div class="progress-area" id="harvest-progress"></div>
+
+                <!-- Scheduler -->
+                <div class="scheduler-section"
+                    style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <h3>⏰ Scheduled Harvest</h3>
+                    <p>Auto-scrape on a timer so fresh jobs await you each morning</p>
+                    <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem;">
+                        <select id="schedule-interval" style="width: auto; min-width: 100px;">
+                            <option value="6">Every 6h</option>
+                            <option value="12">Every 12h</option>
+                            <option value="24" selected>Every 24h</option>
+                        </select>
+                        <button class="btn btn-secondary" id="btn-schedule" onclick="toggleSchedule()">▶️ Start
+                            Schedule</button>
+                    </div>
+                    <div class="progress-area" id="schedule-status"></div>
+                </div>
+            </div>
+
+            <!-- Manual Entry & Quick Link -->
+            <div class="card glass">
+                <h3>⚡ Quick Add from Link</h3>
+                <form id="quick-link-form" onsubmit="addQuickLink(event)"
+                    style="margin-bottom: 2rem; display: flex; gap: 0.5rem;">
+                    <input type="url" id="q-url" placeholder="Paste single job URL here..." required
+                        style="flex-grow: 1;">
+                    <button type="submit" class="btn btn-primary" id="btn-quick-link">🚀 Fetch</button>
+                </form>
+
+                <h3>✍️ Add Manually (Detailed)</h3>
+                <form id="manual-form" onsubmit="addManual(event)">
+                    <div class="form-row">
+                        <input type="text" id="m-company" placeholder="Company name *" required>
+                        <input type="text" id="m-title" placeholder="Job title *" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="url" id="m-url" placeholder="Job URL (optional)">
+                        <input type="text" id="m-location" placeholder="City (optional)">
+                    </div>
+                    <div class="form-row">
+                        <input type="email" id="m-email" placeholder="Contact email (optional)">
+                        <select id="m-specialty">
+                            <option value="">Auto-classify</option>
+                            <option value="fisi">FiSi – Systemintegration</option>
+                            <option value="fiae">FiAe – Anwendungsentwicklung</option>
+                            <option value="fidp">FiDP – Daten & Prozessanalyse</option>
+                            <option value="kfdm">KfDM – Digitalisierungsmanagement</option>
+                        </select>
+                    </div>
+                    <textarea id="m-desc" rows="3"
+                        placeholder="Paste job description (optional — will scrape from URL if empty)"></textarea>
+                    <button type="submit" class="btn btn-secondary">➕ Add Job</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Enrich, Classify & Extract -->
+        <div class="action-bar">
+            <button class="btn btn-outline" onclick="enrichJobs()">📝 Enrich Descriptions</button>
+            <button class="btn btn-outline" onclick="classifyAll()">🏷️ Auto-Classify All</button>
+            <button class="btn btn-outline" onclick="extractEmails()">📧 Extract Emails</button>
+            <button class="btn btn-outline" onclick="showDuplicates()">🔍 Find Duplicates</button>
+        </div>
+
+        <!-- Duplicate results area -->
+        <div id="duplicates-area" style="margin-top: 1rem;"></div>
+    </section>
+
+    <!-- ── PANEL 2: TRIAGE ─────────────────────────── -->
+    <section class="panel" id="panel-triage">
+        <div class="panel-header">
+            <h2>🎯 Triage Queue</h2>
+            <p class="subtitle">Review, classify, and approve jobs for generation</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar" style="margin-bottom: 1rem;">
+            <input type="text" id="search-input" placeholder="🔍 Search by company, title, or location..."
+                oninput="debounceSearch()" style="width: 100%; font-size: 0.9rem;">
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="new" onclick="filterJobs('new')">🆕 New</button>
+                <button class="filter-btn" data-filter="approved" onclick="filterJobs('approved')">✅ Approved</button>
+                <button class="filter-btn" data-filter="skipped" onclick="filterJobs('skipped')">⏭️ Skipped</button>
+                <button class="filter-btn" data-filter="all" onclick="filterJobs(null)">📋 All</button>
+            </div>
+            <div class="bulk-actions">
+                <button class="btn btn-sm btn-approve" onclick="bulkAction('approve')">✅ Approve Selected</button>
+                <button class="btn btn-sm btn-skip" onclick="bulkAction('skip')">⏭️ Skip Selected</button>
+                <button class="btn btn-sm btn-danger" onclick="bulkAction('delete')">🗑️ Delete Selected</button>
+                <button class="btn btn-sm btn-select-all" onclick="toggleSelectAll()">☑️ Select All</button>
+            </div>
+        </div>
+
+        <!-- Job Cards Grid -->
+        <div class="jobs-grid" id="jobs-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ── PANEL 3: CANNON (Generate & Fire) ───────── -->
+    <section class="panel" id="panel-cannon">
+        <div class="panel-header">
+            <h2>💣 The Cannon</h2>
+            <p class="subtitle">Generate, build, and fire applications in batch</p>
+        </div>
+
+        <div class="pipeline">
+            <div class="pipeline-step" id="step-generate">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <div>
+                        <h3>⚡ Generate</h3>
+                        <p>AI creates cover letters + emails for approved jobs</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-lg" onclick="runGenerate()">Generate All</button>
+                <div class="step-progress" id="generate-progress"></div>
+            </div>
+
+            <div class="pipeline-arrow">→</div>
+
+            <div class="pipeline-step" id="step-pdf">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <div>
+                        <h3>📄 Build PDFs</h3>
+                        <p>Merge Anschreiben + CV + Anlagen</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-lg" onclick="runBuildPdfs()">Build All PDFs</button>
+                <div class="step-progress" id="pdf-progress"></div>
+            </div>
+
+            <div class="pipeline-arrow">→</div>
+
+            <div class="pipeline-step" id="step-draft">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <div>
+                        <h3>📧 Create Drafts</h3>
+                        <p>Upload to Gmail as drafts</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-lg" onclick="runCreateDrafts()">Create All Drafts</button>
+                <div class="step-progress" id="draft-progress"></div>
+            </div>
+
+            <div class="pipeline-arrow">→</div>
+
+            <div class="pipeline-step fire" id="step-send">
+                <div class="step-header">
+                    <span class="step-num">4</span>
+                    <div>
+                        <h3>🔥 FIRE!</h3>
+                        <p>Send all drafted applications</p>
+                    </div>
+                </div>
+                <button class="btn btn-danger btn-lg" onclick="confirmAndSend()">🔥 SEND ALL</button>
+                <div class="step-progress" id="send-progress"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PANEL 4: REVIEW ─────────────────────────── -->
+    <section class="panel" id="panel-review">
+        <div class="panel-header">
+            <h2>📋 Review Applications</h2>
+            <p class="subtitle">Spot-check generated cover letters and emails before sending</p>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter-app="generated" onclick="filterApps('generated')">📝
+                    Generated</button>
+                <button class="filter-btn" data-filter-app="sent" onclick="filterApps('sent')">✅ Sent</button>
+                <button class="filter-btn" data-filter-app="all" onclick="filterApps(null)">📋 All</button>
+            </div>
+        </div>
+
+        <div class="apps-list" id="apps-list">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Detail Modal -->
+        <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+            <div class="modal" onclick="event.stopPropagation()">
+                <div class="modal-header">
+                    <h3 id="modal-title">Application Details</h3>
+                    <button class="modal-close" onclick="closeModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-tabs">
+                        <button class="modal-tab active" onclick="switchModalTab('cover')">📄 Cover Letter</button>
+                        <button class="modal-tab" onclick="switchModalTab('email')">📧 Email</button>
+                    </div>
+                    <div class="modal-content" id="modal-tab-cover">
+                        <textarea id="edit-cover" rows="20"></textarea>
+                    </div>
+                    <div class="modal-content hidden" id="modal-tab-email">
+                        <input type="email" id="edit-job-email" placeholder="Recipient Email (Recruiter)">
+                        <input type="text" id="edit-subject" placeholder="Subject">
+                        <textarea id="edit-email" rows="10"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="btn-regenerate" onclick="regenerateApp()">🔁 Regenerate</button>
+                    <button class="btn btn-approve" onclick="sendFromModal()">📤 Send</button>
+                    <button class="btn btn-secondary" onclick="saveApplication()">💾 Save Changes</button>
+                    <button class="btn btn-outline" onclick="closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PANEL 5: ANALYTICS ──────────────────────── -->
+    <section class="panel" id="panel-analytics">
+        <div class="panel-header">
+            <h2>📊 Analytics Dashboard</h2>
+            <p class="subtitle">Track your application progress and pipeline performance</p>
+        </div>
+
+        <!-- Funnel Stats -->
+        <div class="analytics-funnel" id="analytics-funnel">
+            <div class="funnel-card">
+                <div class="funnel-num" id="funnel-scraped">0</div>
+                <div class="funnel-label">Total Scraped</div>
+            </div>
+            <div class="funnel-arrow">→</div>
+            <div class="funnel-card">
+                <div class="funnel-num" id="funnel-approved">0</div>
+                <div class="funnel-label">Approved</div>
+            </div>
+            <div class="funnel-arrow">→</div>
+            <div class="funnel-card">
+                <div class="funnel-num" id="funnel-generated">0</div>
+                <div class="funnel-label">Generated</div>
+            </div>
+            <div class="funnel-arrow">→</div>
+            <div class="funnel-card accent">
+                <div class="funnel-num" id="funnel-sent">0</div>
+                <div class="funnel-label">Sent All-Time</div>
+            </div>
+        </div>
+
+        <!-- Charts Area -->
+        <div class="analytics-grid">
+            <div class="card glass">
+                <h3>📈 Applications Sent (Last 30 Days)</h3>
+                <div id="chart-daily" class="chart-container"></div>
+            </div>
+            <div class="card glass">
+                <h3>🎯 Specialty Breakdown</h3>
+                <div id="chart-specialty" class="chart-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Toast Container ─────────────────────────── -->
+    <div class="toast-container" id="toasts"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

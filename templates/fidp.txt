@@ -1,0 +1,13 @@
+{greeting},
+
+auf der Suche nach einem professionellen Umfeld, in dem ich meine ausgeprägte IT-Affinität in fundiertes Fachwissen verwandeln kann, bin ich auf die Ausbildung bei {company} aufmerksam geworden. Mit starker analytischer Auffassungsgabe, einem sehr guten Mathematik-Abitur und erster Erfahrung im Umgang mit Daten bringe ich genau die richtige Basis mit, um Ihr Team tatkräftig zu unterstützen.
+
+Meine Leidenschaft für das Auswerten komplexer Zusammenhänge zeigt sich nicht nur in meinen Mathematik-Leistungen, sondern auch in meiner Eigeninitiative. Autodidaktisch habe ich mir Python angeeignet, um Prozesse in einem E-Commerce-Projekt zu automatisieren und das datenbankbasierte Karteikarten-Tool „The German Algorithm" zu entwickeln. (Damit habe ich mir parallel die deutsche Sprache bis auf B1-Niveau beigebracht, B2 folgt 04/2026). Dabei habe ich gemerkt: Es macht mir enormen Spaß, aus Rohdaten strukturierte Informationen zu gewinnen. Mein Ziel ist es nun, bei Ihnen zu lernen, wie man Geschäftsprozesse systematisch analysiert und datenbasierte Entscheidungen professionell vorantreibt.
+
+{custom_sentences} Das motiviert mich besonders, meine Ausbildung genau bei Ihnen zu absolvieren.
+
+Für einen Ausbildungsstart ab August/September 2026 stehe ich hoch motiviert zur Verfügung und bin visumsrechtlich umfassend vorbereitet. Ich freue mich sehr auf die Gelegenheit, Sie in einem persönlichen (Video-)Gespräch von meiner Lernbereitschaft zu überzeugen.
+
+Mit freundlichen Grüßen
+
+Abderrahmane Dioubi

@@ -1,0 +1,40 @@
+# ── Secrets (NEVER commit) ─────────────────────────
+.env
+.env.*
+token.pickle
+credentials.json
+Credentails*.json
+Credentials*.json
+
+# ── Database (contains real PII) ───────────────────
+*.db
+*.db-wal
+*.db-shm
+
+# ── Personal documents ──────────────────────────────
+Anlagen.pdf
+assets/*.pdf
+
+# ── Generated output ────────────────────────────────
+output/
+
+# ── Python ─────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+.Python
+pip-log.txt
+
+# ── IDE ─────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

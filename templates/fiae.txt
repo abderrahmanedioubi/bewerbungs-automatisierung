@@ -1,0 +1,13 @@
+{greeting},
+
+auf der Suche nach einem professionellen Umfeld, in dem ich meine ausgeprägte IT-Affinität in fundiertes Fachwissen verwandeln kann, bin ich auf die Ausbildung bei {company} aufmerksam geworden. Mit einer schnellen Auffassungsgabe, einem sehr guten Mathematik-Abitur und erster Programmiererfahrung bringe ich genau die richtige Basis mit, um Ihr Entwickler-Team tatkräftig zu unterstützen.
+
+Meine Leidenschaft für logisches Denken spiegelt sich nicht nur in meinen Mathematik-Leistungen wider, sondern vor allem in meiner Eigeninitiative. Autodidaktisch habe ich mir Python und JavaScript angeeignet, Prozesse für ein E-Commerce-Projekt automatisiert und das datenbankbasierte Karteikartensystem „The German Algorithm" von Grund auf programmiert. Damit habe ich mir effizient die deutsche Sprache beigebracht (aktuell B1, B2 in Vorbereitung für 04/2026). Dabei habe ich gemerkt: Mein Herz schlägt absolut für die Softwareentwicklung. Mein Ziel ist es nun, meine „Hands-on"-Mentalität zu professionalisieren und bei Ihnen von Grund auf zu lernen, wie man Architekturen nachhaltig plant und Code sauber und skalierbar schreibt.
+
+{custom_sentences} Das motiviert mich besonders, meine Ausbildung genau bei Ihnen zu absolvieren.
+
+Für einen Ausbildungsstart ab August/September 2026 stehe ich hoch motiviert zur Verfügung und bin visumsrechtlich umfassend vorbereitet. Ich freue mich sehr auf die Gelegenheit, Sie in einem persönlichen (Video-)Gespräch von meiner Lernbereitschaft zu überzeugen.
+
+Mit freundlichen Grüßen
+
+Abderrahmane Dioubi
